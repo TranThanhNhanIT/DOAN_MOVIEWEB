@@ -1,0 +1,148 @@
+/* src/pages/Tv/TvDetail.css */
+.tv-detail {
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* BACKDROP */
+.tv-backdrop {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+.tv-backdrop img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  filter: brightness(0.45);
+}
+.tv-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.95));
+}
+
+/* HEADER: poster + info */
+.tv-header {
+  display: flex;
+  gap: 28px;
+  padding: 28px 6%;
+  margin-top: -110px; /* pull up poster over backdrop */
+  align-items: flex-start;
+}
+.tv-poster {
+  width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+.tv-info {
+  flex: 1;
+  max-width: 1100px;
+}
+.tv-info h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.6px;
+}
+.tagline {
+  color: #bdbdbd;
+  margin-top: 6px;
+  font-style: italic;
+}
+.overview {
+  margin-top: 12px;
+  color: #e6e6e6;
+  line-height: 1.5;
+}
+.meta {
+  margin-top: 14px;
+  display:flex;
+  gap:12px;
+  color:#cfcfcf;
+  font-size:14px;
+}
+.genres span {
+  margin-right: 8px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* Trailer iframe */
+.trailer {
+  margin-top: 18px;
+  width: 640px;
+  height: 360px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Sections */
+.section-title {
+  color: #fff;
+  padding: 22px 6%;
+  margin: 0;
+  font-size: 20px;
+}
+
+/* Seasons row */
+.season-list {
+  display:flex;
+  gap:12px;
+  padding: 0 6% 18px;
+  overflow-x: auto;
+}
+.season-card {
+  width: 160px;
+  background: #0f0f0f;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+.season-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius:6px;
+}
+.season-card p { margin:6px 0 4px; font-weight:600; }
+.season-card small { color:#bdbdbd; }
+
+/* Episode list */
+.episode-list { padding: 0 6% 40px; display:flex; flex-direction:column; gap:12px; }
+.episode-card {
+  display:flex; gap:14px; background: rgba(255,255,255,0.02); padding:12px; border-radius:8px;
+}
+.episode-img { width:220px; height:124px; object-fit:cover; border-radius:6px; }
+.episode-info h3 { margin:0; font-size:16px; }
+.episode-info p { margin:8px 0; color:#cfcfcf; font-size:14px; }
+.play-ep-btn {
+  margin-top:8px;
+  background:#e50914; border:0; color:#fff; padding:8px 14px; border-radius:6px; cursor:pointer;
+}
+
+/* Cast list */
+.cast-list { display:flex; gap:12px; padding: 0 6% 20px; overflow-x:auto; }
+.cast-card { width:120px; text-align:center; }
+.cast-card img { width:100%; height:140px; object-fit:cover; border-radius:8px; }
+.cast-card p { margin:6px 0 0; font-weight:600; font-size:14px; }
+.cast-card small { color:#bdbdbd; }
+
+/* Recommend list */
+.recommend-list { display:flex; gap:12px; padding: 0 6% 60px; overflow-x:auto; }
+.recommend-card { width:260px; border-radius:8px; overflow:hidden; cursor:pointer; }
+.recommend-card img { width:100%; height:140px; object-fit:cover; display:block; }
+.recommend-card p { padding:8px; margin:0; font-weight:600; background:#000; color:#fff; }
+
+/* responsive */
+@media (max-width:900px){
+  .tv-header { flex-direction:column; margin-top:-60px; }
+  .tv-poster { width:160px; align-self:center; }
+  .trailer { width:100%; height:220px; }
+  .episode-img { width:140px; height:84px; }
+}

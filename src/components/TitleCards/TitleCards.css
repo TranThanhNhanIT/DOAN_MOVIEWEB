@@ -1,0 +1,311 @@
+.title-cards{
+    margin-top: 50px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.title-cards h2{
+    margin-bottom: 8px;
+    font-size: 22px;
+    color: #fff;
+}
+
+/* ==========================
+      CARD LIST WRAPPER
+========================== */
+.cards-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.card-list{
+    display: flex;
+    gap: 10px;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    flex: 1;
+    padding-bottom: 10px;
+}
+.card-list::-webkit-scrollbar{
+    display: none;
+}
+
+.card-list img{
+    width: 240px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.card-list img:hover{
+    transform: scale(1.05);
+}
+
+.card-list .card{
+    position: relative;
+    background: #2b2b2b;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    min-width: 240px;
+}
+
+.card-list .card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================
+        CARD CONTENT
+========================== */
+.card-content {
+    position: relative;
+}
+
+.card-info {
+    padding: 12px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: white;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================
+        RATING STYLES
+========================== */
+.rating-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.stars {
+    display: flex;
+    gap: 1px;
+}
+
+.star {
+    font-size: 14px;
+    color: #555;
+}
+
+.star.full {
+    color: #ffc107;
+    text-shadow: 0 0 2px rgba(255, 193, 7, 0.5);
+}
+
+.star.half {
+    position: relative;
+    color: #555;
+}
+
+.star.half::before {
+    content: '★';
+    position: absolute;
+    left: 0;
+    width: 50%;
+    overflow: hidden;
+    color: #ffc107;
+    text-shadow: 0 0 2px rgba(255, 193, 7, 0.5);
+}
+
+.star.empty {
+    color: #555;
+}
+
+.rating-text {
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.release-date {
+    font-size: 11px;
+    color: #ccc;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================
+        NAVIGATION ARROWS
+========================== */
+.nav-arrow {
+    background: rgba(0, 0, 0, 0.55);
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.nav-arrow:hover {
+    background: rgba(0, 0, 0, 0.85);
+    transform: translateY(-50%) scale(1.13);
+}
+
+.left-arrow {
+    left: -10px;
+}
+
+.right-arrow {
+    right: -10px;
+}
+
+/* ==========================
+        RESPONSIVE
+========================== */
+
+/* Tablet Landscape & Portrait */
+@media (max-width: 1024px) {
+    .card-list img {
+        width: 220px;
+    }
+    
+    .card-list .card {
+        min-width: 220px;
+    }
+    
+    .left-arrow {
+        left: -15px;
+    }
+
+    .right-arrow {
+        right: -15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .nav-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+
+    .card-list img {
+        width: 180px;
+    }
+
+    .card-list .card {
+        min-width: 180px;
+    }
+
+    .card-info {
+        padding: 10px;
+    }
+
+    .card-title {
+        font-size: 13px;
+    }
+
+    .star {
+        font-size: 12px;
+    }
+
+    .rating-text {
+        font-size: 11px;
+    }
+
+    .left-arrow {
+        left: -10px;
+    }
+    .right-arrow {
+        right: -10px;
+    }
+}
+
+/* Mobile nhỏ */
+@media (max-width: 480px) {
+    .card-list img {
+        width: 150px;
+    }
+
+    .card-list .card {
+        min-width: 150px;
+    }
+
+    .title-cards h2 {
+        font-size: 18px;
+    }
+
+    .nav-arrow {
+        display: none; /* Netflix ẩn arrow trên mobile */
+    }
+
+    .card-info {
+        padding: 8px;
+    }
+
+    .card-title {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .rating-container {
+        gap: 6px;
+        margin-bottom: 4px;
+    }
+
+    .star {
+        font-size: 11px;
+    }
+
+    .rating-text {
+        font-size: 10px;
+    }
+
+    .release-date {
+        font-size: 10px;
+    }
+}
+
+/* Hiệu ứng loading cho card */
+.card-skeleton {
+    min-width: 240px;
+    height: 135px;
+    background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 10px;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
